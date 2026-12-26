@@ -18,9 +18,33 @@ dialog{margin:auto 0 auto auto;width:min(480px,100%);height:100dvh;max-height:no
 @media(max-width:600px){.hero{height:clamp(525px,73svh,720px)}#art{width:118vw;top:5%;left:72%;opacity:.76}#copy{top:auto;bottom:18%;transform:none;left:6%}h1{font-size:min(14vw,9svh);margin:18px 0 24px}.eyebrow{font-size:9px}.cta{font-size:10px;padding:15px 19px}.controls{left:6%;bottom:5%}.tools{gap:10px}.tools svg{width:20px}.tools #search{position:absolute;left:16%}header{padding:0 4%}.brand{letter-spacing:3px;font-size:20px}.brand small{font-size:8px}.grid{margin-top:22px}.picture small{letter-spacing:1px;font-size:8px}h2{font-size:30px}h3{font-size:20px;margin:12px 0}.row.between{gap:8px}.tile h3:after{display:none}.line{letter-spacing:.6px}.track{width:78px}#filters{gap:10px;font-size:13px}dialog{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* Motion and collection artwork */
-header{position:sticky;top:0;z-index:5;background:var(--cream);transition:height .45s,box-shadow .4s}
-header.compact{height:72px;box-shadow:0 3px 22px #32150612}
-.compact .brand{transform:translateX(-50%) scale(.8)}
+/* Reserve the expanded space once, so shrinking the masthead never moves the scroll position. */
+body{--opening:clamp(174px,min(16vw,25svh),236px);padding-top:var(--opening)}
+header{z-index:5;--open:1;--extra:calc((var(--opening) - 72px)*var(--open));position:fixed;inset:0 0 auto;height:calc(72px + var(--extra));background:var(--cream);box-shadow:0 4px 22px rgb(50 21 6 / calc(.1 - .1*var(--open)));border-bottom:1px solid #98723825}
+header .brand{width:calc(96px + var(--growth,212px)*var(--open));padding:0;margin:0;line-height:1;display:flex;flex-direction:column;align-items:center;gap:calc(3px + 6px * var(--open));transition:opacity .35s}
+.brand .lotus{width:auto;height:calc(19px + var(--flower,24px)*var(--open));color:#946d36;stroke-width:1.8}
+.brand small{display:flex;margin:0;align-items:center;justify-content:center;white-space:nowrap;gap:calc(6px + 10px * var(--open));font-size:calc(8px + var(--label,6px)*var(--open));letter-spacing:calc(2.6px + 3px * var(--open));padding-left:.25em}
+.brand small:before,.brand small:after{content:"";height:1px;width:calc(var(--open)*var(--rule,40px));background:#ae8c59;opacity:var(--open)}
+.nameplate{display:block;width:100%;height:auto;stroke:none;fill:currentColor;overflow:visible;font-family:Georgia,'Times New Roman',serif;font-size:78px;letter-spacing:12px}
+@media(min-width:1450px) and (min-height:850px){header{--growth:244px;--flower:29px}}
+@media(max-width:1100px){header{--growth:142px;--flower:18px;--rule:26px;--label:5px}nav{gap:1.6vw;font-size:10px;letter-spacing:1px}}
+@media(max-width:920px){nav{display:none}.mobile{display:block}}
+@media(max-width:600px){
+ body{--opening:142px}
+ header{--growth:clamp(56px,calc(46vw - 96px),126px);--rule:13px;--label:2px;--flower:13px}
+ .brand small{gap:7px;letter-spacing:calc(2.6px + 1.4px * var(--open))}
+ .tools #search{left:13%}
+ .tools{gap:7px}
+ .tools button{gap:3px}
+}
+@media(max-width:370px){header{--growth:39px;--rule:7px}.tools{gap:5px}header .brand{left:48%}}
+@media(max-height:600px){body{--opening:120px}header{--growth:min(80px,16vw);--flower:6px;--label:2px;--rule:10px}}
+@media(prefers-reduced-motion:no-preference){
+ .brand .lotus{animation:unfold .85s cubic-bezier(.2,.8,.25,1) both}
+ .nameplate,.brand small{animation:lettering .9s .12s cubic-bezier(.2,.8,.25,1) both}
+ @keyframes unfold{from{opacity:0;transform:translateY(8px) scale(.72)}}
+ @keyframes lettering{from{opacity:0;transform:translateY(9px);clip-path:inset(0 0 100%)}to{opacity:1;transform:none;clip-path:inset(-20%)}}
+}
 section,footer{scroll-margin-top:72px}
 nav>*{position:relative}
 nav>*:after{content:"";position:absolute;bottom:-8px;left:0;width:100%;height:1px;background:#987238;transform:scaleX(0);transform-origin:left;transition:.4s}
@@ -79,7 +103,7 @@ dialog .picture{width:min(100%,31vh)}
 </style></head>
 <body id="top"><svg style="display:none"><symbol id="lotus" viewBox="132 9 76 57"><path d="M170 12 Q147 37 170 63 Q193 37 170 12Z M170 63 Q132 61 135 30 Q164 34 170 63 M170 63 Q208 61 205 30 Q176 34 170 63"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></symbol><symbol id="arrow" viewBox="0 0 30 20"><path d="M1 10H29M21 3l8 7-8 7"/></symbol></svg>
 <div id="veil" aria-hidden="true"><svg class="lotus"><use href="#lotus"/></svg></div><header><button class="mobile" onclick="menu()" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 7h22M1 16h22"/></svg></button><nav><button onclick="shop(-1)">Shop all</button><a href="#collections">Collections</a><a href="#story">Our story</a></nav>
-<a href="#top" class="brand"><svg class="lotus"><use href="#lotus"/></svg><small>House of</small>VIBHA</a>
+<a href="#top" class="brand" aria-label="House of Vibha"><svg class="lotus"><use href="#lotus"/></svg><small>House of</small><svg aria-hidden="true" class="nameplate" viewBox="0 0 300 60"><text x="6" y="56" textLength="300" lengthAdjust="spacingAndGlyphs">VIBHA</text></svg></a>
 <div class="row tools"><button id="search" aria-label="Search" onclick="searchShop()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button><button aria-label="Wishlist" onclick="wishlist()"><svg><use href="#heart"/></svg></button><button onclick="bag()" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="count">0</span></button></div></header>
 <main><div class="hero"><svg id="art" viewBox="-500 -500 1000 1000" aria-hidden="true"><g id="spin"></g></svg><div id="copy" aria-live="off"></div><div class="controls"><div class="counter"><span id="num">01</span><div class="track"></div>03<button id="pause" aria-label="Pause slides" onclick="pauseSlides()"><svg viewBox="0 0 24 24"><path d="M8 4V20M16 4V20"/></svg></button></div><div class="row arrows"><button aria-label="Previous slide" onclick="slide(-1)"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button aria-label="Next slide" onclick="slide(1)"><svg><use href="#arrow"/></svg></button></div></div></div>
 <section id="collections"><div class="row between"><h2>Shop by Collection</h2><button class="small line" onclick="shop(-1)">View all</button></div><div id="tiles" class="grid"></div></section>
@@ -122,7 +146,25 @@ function pauseSlides(){
  $('#pause path').setAttribute('d',paused?'M6 3L20 12 6 21Z':'M8 4V20M16 4V20')
  schedule()
 }
-addEventListener('scroll',()=>{$('header').classList.toggle('compact',scrollY>60);schedule()},{passive:true})
+const masthead=$('header')
+let frame=0, previous=-1, distance=1
+function syncBrand(){
+ frame=0
+
+ const t=Math.max(0,Math.min(1,scrollY/distance))
+ const open=motion?1-t*t*(3-2*t):1-t
+ if(previous!==open){
+   masthead.style.setProperty('--open',open.toFixed(4))
+   previous=open
+ }
+}
+function queueBrand(){if(!frame)frame=requestAnimationFrame(syncBrand)}
+addEventListener('scroll',()=>{queueBrand();schedule()},{passive:true})
+function measureBrand(){distance=parseFloat(getComputedStyle(document.body).paddingTop)-72;queueBrand()}
+addEventListener('resize',measureBrand)
+addEventListener('pageshow',queueBrand)
+measureBrand()
+
 document.addEventListener('visibilitychange',schedule)
 $('.hero').addEventListener('focusin',schedule)
 $('.hero').addEventListener('focusout',()=>setTimeout(schedule))
@@ -144,7 +186,7 @@ async function travel(target,update=()=>{}){
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]')
- if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();travel(a.hash)}
+ if(a&&!e.ctrlKey&&!e.metaKey){e.preventDefault();if(a.hash==='#top')window.scrollTo({top:0,behavior:motion?'smooth':'instant'});else travel(a.hash)}
 })
 
 let idx=0
