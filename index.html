@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>House of Vibha — Collection Preview</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;--ink:#31251f;--cream:#fbf7ef}body{margin:0;background:var(--cream);color:var(--ink);font:15px Arial,sans-serif}button,a,input{color:inherit;font:inherit}button,a{cursor:pointer;background:none;border:none;padding:0;text-decoration:none}button:hover,a:hover{opacity:.75}button,a{transition:.3s}svg{display:block;fill:none;stroke:currentColor;stroke-width:1.45;width:23px;height:23px;stroke-linecap:round;stroke-linejoin:round}header,nav,.row,.controls,.counter{display:flex;align-items:center;gap:24px}header{height:94px;justify-content:space-between;padding:0 5%;position:relative}nav,.small,.cta,.counter,small{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:2px}nav{letter-spacing:1.4px;gap:2.5vw}nav button{text-transform:inherit;letter-spacing:inherit}.brand{position:absolute;left:50%;transform:translateX(-50%);text-align:center;font:26px Georgia;letter-spacing:5px;padding-left:5px}.brand small{display:block;font-size:9px;letter-spacing:4px;margin:4px 0}.lotus{width:34px;height:24px;color:#987238;margin:auto}.tools{gap:22px}.tools button{display:flex;align-items:center;gap:6px;font-size:13px}.mobile{display:none}
+.hero{height:clamp(510px,70svh,860px);position:relative;overflow:hidden;background:#591321;color:#fff4db;isolation:isolate;transition:background 1s}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.hero:before{background:linear-gradient(105deg,#12010466,transparent 69%),radial-gradient(ellipse at 68% 36%,#ff966532,transparent 58%),linear-gradient(122deg,#0001 30%,transparent 44%,#0002 54%,#ffc29212 61%,#0002 73%,transparent 78%,#0003)}
+.hero:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.55' d='M0 0h190v190H0z'/%3E%3C/svg%3E");opacity:.24;mix-blend-mode:screen}
+#art{position:absolute;width:min(72vw,1100px);height:auto;left:80%;top:50%;transform:translate(-50%,-50%);color:#e7be78;stroke-width:.85;z-index:-1;opacity:.88}
+#spin{animation:turn 200s linear infinite;transform-origin:center;transform-box:view-box} @keyframes turn{to{transform:rotate(360deg)}}
+#copy{position:absolute;left:8%;top:47%;transform:translateY(-50%)}.eyebrow{display:flex;align-items:center;gap:16px;letter-spacing:3.2px;color:#f4d499}.eyebrow:before{content:"";width:44px;border-top:1px solid}
+h1,h2,h3{font:normal 6.9vw/.99 'Times New Roman',serif;margin:26px 0 36px;letter-spacing:-.04em}h1{font-size:clamp(65px,min(7.45vw,12svh),145px)}i{font-weight:400;color:#f2d29b}.cta{display:inline-flex;align-items:center;justify-content:center;gap:28px;background:var(--cream);color:#3d231e;padding:17px 26px;letter-spacing:1.6px;font-weight:600}.cta svg{width:26px;height:18px;transition:.4s}.cta:hover svg{transform:translateX(6px)}.cta:hover{opacity:1;background:#f0d7ab}
+.controls{position:absolute;bottom:6%;left:8%;right:5%;justify-content:space-between}.counter{gap:13px}.track{width:112px;height:1px;background:#fff4}.track:after{content:"";display:block;height:2px;background:#fae2af;width:33.33%;transform:translateX(var(--offset,0%));transition:.7s}.arrows{gap:12px}.arrows button{border:1px solid #fff9;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;background:#210b0b38}.arrows button:hover{background:var(--cream);color:#35101a;opacity:1}
+section{padding:65px 5%}h2{font-size:clamp(36px,4vw,72px);margin:0}.between{justify-content:space-between}.line{border-bottom:1px solid;padding-bottom:5px;letter-spacing:1.3px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5vw;margin-top:32px}.tile{position:relative;text-align:left}.picture{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;background:var(--color);color:#5b4839}.picture svg{width:54%;height:auto;stroke-width:1;transition:.7s}.tile:hover svg{transform:scale(1.09)}.picture small{position:absolute;bottom:8%;font-size:9px}.picture img{position:absolute;width:100%;height:100%;object-fit:cover}h3{font-size:clamp(22px,2vw,36px);margin:18px 0;letter-spacing:-.025em}.tile h3:after{content:'↗';float:right;font:18px Arial}
+#shop{border-top:1px solid #d7cbbb}.product{position:relative}.product>button:first-child{width:100%;text-align:left}.heart{position:absolute;right:10px;top:10px;padding:8px}.saved svg{fill:#711d30;color:#711d30}#filters{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px}#filters button{padding:6px 0;border-bottom:1px solid transparent}#filters [aria-pressed=true]{border-color:currentColor;color:#822a35}p{line-height:1.65}.note{font-size:13px;color:#695c4e}
+footer{background:#37211e;color:var(--cream);text-align:center;padding:70px 8%}footer p{max-width:490px;margin:25px auto}footer h2{margin-top:20px}footer .lotus{width:60px;height:46px;color:#efcd92}
+dialog{margin:auto 0 auto auto;width:min(480px,100%);height:100dvh;max-height:none;max-width:none;padding:28px;border:none;color:inherit;background:var(--cream);overscroll-behavior:contain}body:has(dialog[open]){overflow:hidden}dialog[open]{animation:drawer .45s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{background:#190d0980;backdrop-filter:blur(4px)}@keyframes drawer{from{transform:translateX(100%)}}dialog h2{font-size:34px}dialog .picture{max-height:38vh;margin:20px auto}dialog .cta{width:100%;background:#601729;color:white;margin:16px 0}dialog .cta:disabled{opacity:.45;cursor:default}dialog input{width:100%;background:none;padding:15px;border:1px solid #bdaa92;margin:25px 0}dialog .row{gap:14px}.entry{border-bottom:1px solid #d4c7b6;padding:15px 0;text-align:left;width:100%;display:block}.sizes button,.qty button{padding:10px;border:1px solid #bfae9b;min-width:38px}.sizes button.selected{background:#37211e;color:white}.close{font-size:30px}.qty{margin-top:14px}.reveal{animation:rise .7s both}@keyframes rise{from{opacity:0;transform:translateY(25px)}}
+@media(max-width:820px){nav{display:none}.mobile{display:block}.tools{gap:14px}header{height:82px}.brand{font-size:21px}.grid{grid-template-columns:1fr 1fr;gap:24px 14px}h1{font-size:8.5vw}.hero{height:550px}section{padding:42px 5%}.tile h3:after{font-size:14px}.line{font-size:10px}}
+@media(max-width:600px){.hero{height:clamp(525px,73svh,720px)}#art{width:118vw;top:5%;left:72%;opacity:.76}#copy{top:auto;bottom:18%;transform:none;left:6%}h1{font-size:min(14vw,9svh);margin:18px 0 24px}.eyebrow{font-size:9px}.cta{font-size:10px;padding:15px 19px}.controls{left:6%;bottom:5%}.tools{gap:10px}.tools svg{width:20px}.tools #search{position:absolute;left:16%}header{padding:0 4%}.brand{letter-spacing:3px;font-size:20px}.brand small{font-size:8px}.grid{margin-top:22px}.picture small{letter-spacing:1px;font-size:8px}h2{font-size:30px}h3{font-size:20px;margin:12px 0}.row.between{gap:8px}.tile h3:after{display:none}.line{letter-spacing:.6px}.track{width:78px}#filters{gap:10px;font-size:13px}dialog{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body><svg style="display:none"><symbol id="lotus" viewBox="132 9 76 57"><path d="M170 12 Q147 37 170 63 Q193 37 170 12Z M170 63 Q132 61 135 30 Q164 34 170 63 M170 63 Q208 61 205 30 Q176 34 170 63"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></symbol><symbol id="arrow" viewBox="0 0 30 20"><path d="M1 10H29M21 3l8 7-8 7"/></symbol></svg>
+<header id="top"><button class="mobile" onclick="menu()" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 7h22M1 16h22"/></svg></button><nav><button onclick="shop(-1)">Shop all</button><a href="#collections">Collections</a><a href="#story">Our story</a></nav>
+<a href="#top" class="brand"><svg class="lotus"><use href="#lotus"/></svg><small>House of</small>VIBHA</a>
+<div class="row tools"><button id="search" aria-label="Search" onclick="searchShop()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button><button aria-label="Wishlist" onclick="wishlist()"><svg><use href="#heart"/></svg></button><button onclick="bag()" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="count">0</span></button></div></header>
+<main><div class="hero"><svg id="art" viewBox="-500 -500 1000 1000" aria-hidden="true"><g id="spin"></g></svg><div id="copy" aria-live="polite"></div><div class="controls"><div class="counter"><span id="num">01</span><div class="track"></div>03</div><div class="row arrows"><button aria-label="Previous slide" onclick="slide(-1)"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button aria-label="Next slide" onclick="slide(1)"><svg><use href="#arrow"/></svg></button></div></div></div>
+<section id="collections"><div class="row between"><h2>Shop by Collection</h2><button class="small line" onclick="shop(-1)">View all ↗</button></div><div id="tiles" class="grid"></div></section>
+<section id="shop"><h2>The Debut Edit</h2><p class="note">Collection preview · Sample pieces and prices in USD. Orders are closed.</p><div id="filters"></div><div id="products" class="grid"></div></section></main>
+<footer id="story"><svg class="lotus"><use href="#lotus"/></svg><h2>Our Story</h2><p>House of Vibha takes its name from Vibhuti. Our first edit brings Indian silhouettes into everyday wardrobes, from a kurta worn with your favorite jeans to a pair of jhumkas saved for a celebration.</p><a class="small line" href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="title"><div class="row between"><h2 id="title"></h2><button class="close" aria-label="Close" onclick="panel.close()">×</button></div><div id="body"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),panel=$('dialog'),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+function ring(n,shape,offset=0){return Array.from({length:n},(_,j)=>'<g transform="rotate('+(offset+j*360/n)+')">'+shape+'</g>').join('')}
+function petal(r,h,w){return '<g transform="translate(0 -'+r+') scale('+w+' '+h+')"><path vector-effect="non-scaling-stroke" d="M0 0 Q-1 -.18 -.56 -.55 Q-.18 -.8 0 -1 Q.18 -.8 .56 -.55 Q1 -.18 0 0Z"/></g>'}
+const bloom=ring(8,'<ellipse cy="-10" rx="3.5" ry="7"/>')+'<circle r="3" fill="currentColor"/>'
+$('#spin').innerHTML=[54,58,156,162,178,182,301,307,349,354,448,455,472].map(r=>'<circle r="'+r+'"/>').join('')+
+ring(12,petal(8,44,10))+ring(16,petal(58,97,24)+petal(65,78,19)+petal(71,49,11)+'<circle cy="-97" r="4" fill="currentColor"/>')+
+ring(96,'<circle cy="-170" r="3"/>')+
+ring(24,petal(182,117,39)+petal(189,98,33)+'<path d="M0 -196V-258 M0 -219Q-27 -227 -20 -245 Q-3 -236 0 -219Q27 -227 20 -245 Q3 -236 0 -219"/><circle cy="-264" r="5"/>')+
+ring(24,petal(185,56,14),7.5)+ring(48,'<g transform="translate(0 -328)">'+bloom+'</g>')+
+ring(48,petal(354,94,29)+petal(360,76,23)+petal(365,57,15)+'<circle cy="-389" r="6" fill="currentColor"/>')+
+ring(192,'<circle cy="-464" r="3"/>')+ring(64,petal(472,64,23)+petal(478,42,16))+'<circle r="7"/>'
+const slides=[['The debut collection','Tradition,','reimagined.','Shop the collection',-1,'#591321'],['The festive edit','After','sundown.','Explore festive wear',1,'#35213e'],['Everyday elegance','In full','bloom.','Explore everyday',2,'#374937']]
+let idx=0
+function slide(d){
+ idx=(idx+d+3)%3
+ const [label,a,b,cta,c,color]=slides[idx]
+ $('.hero').style.backgroundColor=color
+ $('#copy').innerHTML='<div class="small eyebrow">'+label+'</div><h1>'+a+'<br><i>'+b+'</i></h1><button class="cta" onclick="shop('+c+')">'+cta+'<svg><use href="#arrow"/></svg></button>'
+ $('#num').textContent='0'+(idx+1)
+ $('.track').style.setProperty('--offset',idx*100+'%')
+ if(motion){[...$('#copy').children].forEach((el,j)=>el.animate([{opacity:0,transform:'translateY(28px)',clipPath:'inset(0 0 100%)'},{opacity:1,transform:'none',clipPath:'inset(0)'}],{duration:740,delay:j*80,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'}))
+ $('#art').animate([{rotate:(-d*25)+'deg',opacity:.15},{rotate:'0deg'}],{duration:1100,easing:'ease-out'})}
+}
+slide(0)
+let start;$('.hero').ontouchstart=e=>start=e.touches[0].clientX
+$('.hero').ontouchend=e=>{let x=start-e.changedTouches[0].clientX;if(Math.abs(x)>70)slide(Math.sign(x))}
+const cats=['The Fusion Edit','The Festive Edit','Everyday Elegance','The Finishing Touch']
+const drawings=['M40 19L25 25 9 66 20 70 35 39 27 102H83L75 39 90 70 101 66 85 25 70 19Q55 52 40 19ZM46 25L55 50 64 25M35 39L31 27M75 39L79 27M36 102V123H51L55 102 59 123H74V102M30 94H80','M42 16L26 21 16 39 26 45 34 32 32 52H78L76 32 84 45 94 39 84 21 68 16Q55 42 42 16ZM34 62H76Q86 97 104 116Q55 131 6 116Q24 97 34 62ZM32 68H78M12 108Q55 121 98 108M45 69L33 119M65 69L77 119','M43 15L26 23 16 47 29 52 36 38 39 57Q18 95 14 114Q55 130 96 114Q92 95 71 57L74 38 81 52 94 47 84 23 67 15Q55 38 43 15ZM39 57H71M18 105Q55 120 92 105M48 58L40 99M62 58L70 99','M30 39a8 8 0 1 1 .1 0V56M12 76Q30 36 48 76Z M14 71H46M15 76v9M22 76v12M30 76v16M38 76v12M45 76v9 M80 39a8 8 0 1 1 .1 0V56M62 76Q80 36 98 76Z M64 71H96M65 76v9M72 76v12M80 76v16M88 76v12M95 76v9']
+// Each sample row contains name, price, category, color, optional image URL.
+const items=[['Aara Kurta Set',68,0,'#d9dece',''],['Noor Lehenga',145,1,'#ecd2c5',''],['Leela Midi Dress',54,2,'#e5dcca',''],['Tara Jhumkas',29,3,'#e6d3b5',''],['Mira Tunic Set',74,0,'#d2dede',''],['Gul Lehenga',132,1,'#e0c6cd',''],['Nila Day Dress',59,2,'#d6dae4',''],['Sona Earrings',32,3,'#e8d9c7','']]
+function pic(j){let [name,,c,color,url]=items[j];return '<div class="picture" style="--color:'+color+'">'+(url?'<img src="'+url+'" alt="'+name+'">':'<svg viewBox="0 0 110 136"><path d="'+drawings[c]+'"/></svg><small>Photo coming soon</small>')+'</div>'}
+$('#tiles').innerHTML=cats.map((c,j)=>'<button class="tile" onclick="shop('+j+')">'+pic(j)+'<h3>'+c+'</h3></button>').join('')
+let fav=[],cart=[],category=-1
+try{[fav,cart]=JSON.parse(localStorage.vibha||'[[],[]]')}catch{}
+function save(){try{localStorage.vibha=JSON.stringify([fav,cart])}catch{}$('#count').textContent=cart.reduce((a,b)=>a+b.q,0)}
+function draw(c){
+ category=c
+ $('#filters').innerHTML=['All',...cats].map((s,j)=>'<button aria-pressed="'+(c===j-1)+'" onclick="draw('+(j-1)+')">'+s+'</button>').join('')
+ $('#products').innerHTML=items.map(([name,p,k],j)=>c<0||k===c?'<div class="product reveal" style="animation-delay:'+j*35+'ms"><button onclick="detail('+j+')">'+pic(j)+'<h3>'+name+'</h3>$'+p+'</button><button aria-label="Save '+name+'" aria-pressed="'+fav.includes(j)+'" class="heart '+(fav.includes(j)?'saved':'')+'" onclick="toggle('+j+',this)"><svg><use href="#heart"/></svg></button></div>':'').join('')
+}
+function shop(c){panel.close();draw(c);$('#shop').scrollIntoView()}
+function show(title,html){$('#title').textContent=title;$('#body').innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0;$('.close').focus()}
+panel.onclick=e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()}
+function menu(){show('Explore','<button class="entry" onclick="shop(-1)">Shop all</button>'+cats.map((c,j)=>'<button class="entry" onclick="shop('+j+')">'+c+'</button>').join('')+'<a class="entry" href="#story" onclick="panel.close()">Our story</a>')}
+function toggle(j,el){fav=fav.includes(j)?fav.filter(x=>x!==j):[...fav,j];save();el.classList.toggle('saved',fav.includes(j));el.setAttribute('aria-pressed',fav.includes(j))}
+function list(ids){return ids.map(j=>'<button class="entry" onclick="detail('+j+')">'+items[j][0]+' · $'+items[j][1]+' ↗</button>').join('')}
+function wishlist(){show('Wishlist',list(fav)||'<p>Tap a heart to save a piece here.</p>')}
+function searchShop(){show('Search','<input type="search" placeholder="Search pieces or collections" aria-label="Search pieces"><div id="results"></div>');const input=$('input');input.oninput=()=>$('#results').innerHTML=list(items.map((_,j)=>j).filter(j=>(items[j][0]+cats[items[j][2]]).toLowerCase().includes(input.value.toLowerCase().trim())))||'<p>No matching pieces.</p>';input.oninput();input.focus()}
+let size
+function detail(j){
+ const [name,p,c]=items[j];size=c===3?'One size':''
+ show(name,pic(j)+'<p>'+cats[c]+' · $'+p+'</p>'+(size||'<p>Choose a size</p><div class="sizes row">'+['XS','S','M','L','XL'].map(s=>'<button onclick="choose(this)">'+s+'</button>').join('')+'</div>')+'<button class="cta" id="add" '+(size?'':'disabled')+' onclick="addItem('+j+')">Add to bag</button><button class="line" onclick="toggle('+j+',this);this.textContent=fav.includes('+j+')?\'Remove from wishlist\':\'Save to wishlist\'">'+(fav.includes(j)?'Remove from wishlist':'Save to wishlist')+'</button><p class="note">Preview only. This sample is unavailable for purchase.</p>')
+}
+function choose(b){size=b.textContent;$('.selected')?.classList.remove('selected');b.classList.add('selected');$('#add').disabled=false}
+function addItem(j){let item=cart.find(x=>x.j===j&&x.size===size);if(item)item.q++;else cart.push({j,size,q:1});save();bag()}
+function change(i,d){if((cart[i].q+=d)<=0)cart.splice(i,1);save();bag()}
+function bag(review=false){
+ if(!cart.length)return show('Shopping bag','<p>Your bag is empty.</p><button class="cta" onclick="shop(-1)">Explore collection</button>')
+ let total=0
+ let lines=cart.map(({j,size,q},i)=>{const [name,p]=items[j];total+=p*q;return '<div class="entry"><div class="row between"><span>'+name+' · '+size+' × '+q+'</span>$'+p*q+'</div>'+(review?'':'<div class="qty row"><button aria-label="Decrease quantity" onclick="change('+i+',-1)">−</button><button aria-label="Increase quantity" onclick="change('+i+',1)">+</button><button onclick="change('+i+',-'+q+')">Remove</button></div>')+'</div>'}).join('')
+ show(review?'Demo checkout':'Shopping bag',lines+'<h3>Subtotal $'+total+'</h3><p>No payments or orders are accepted in this preview.</p>'+(review?'<button class="cta" onclick="bag()">Return to bag</button>':'<button class="cta" onclick="bag(true)">Preview checkout</button>'))
+}
+save();draw(-1)
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}}))
+document.querySelectorAll('.tile,footer h2').forEach(el=>observer.observe(el))
+</script></body></html>
