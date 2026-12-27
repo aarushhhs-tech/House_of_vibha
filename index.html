@@ -215,18 +215,63 @@ dialog h2{font-size:28px}
 @media(max-width:420px){.hero .eyebrow{letter-spacing:1.5px;gap:9px}.hero .eyebrow:before{width:22px}}
 @media(min-width:921px) and (max-width:1220px){nav{display:none}.mobile{display:block}}
 @media(min-width:1221px) and (max-width:1380px){nav{font-size:10px;gap:1.5vw}}
+#approach{padding:0;display:grid;grid-template-columns:1fr 1fr;background:#f2ebde}
+#approach a{display:block;text-align:center;padding:50px 5%;transition:background .45s}
+#approach a:hover{background:#e9dfcc;opacity:1}
+#approach a+a{border-left:1px solid #d9ccba}
+#approach h2{font-size:clamp(28px,3.1vw,54px);margin:15px 0}
+#approach p{margin:0 auto 20px;max-width:350px}
+#approach small,#journal small,#ending small{color:#76532d;line-height:1.6}
+#journal{display:grid;grid-template-columns:1fr .87fr;align-items:center;gap:9vw;padding:80px 10%;background:#faf6ee}
+#journal h2{color:var(--accent);margin:20px 0;line-height:1.05}
+#journal p{font:clamp(18px,1.6vw,26px)/1.54 Georgia;margin:0 0 30px}
+.swatches{display:flex;gap:20px;font:12px Arial}
+.swatches b{display:block;width:54px;height:32px;margin-bottom:8px;border:1px solid #4320121f}
+#journal figure{margin:0;background:repeating-linear-gradient(transparent,transparent 24px,#7e645012 25px),#f5eddf;padding:30px 8%;box-shadow:0 14px 26px #4e2b1514;transform:rotate(2deg);text-align:center;border-left:4px double #ad906876}
+#journal figure svg{margin:22px auto;height:clamp(190px,21vw,320px);width:90%;stroke-width:.85;color:var(--accent)}
+#journal figure.inked path{animation:sketch 1.8s ease-out both}
+@keyframes sketch{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+figcaption{font:italic 19px/1.4 Georgia;color:var(--accent)}
+#ending{text-align:center;background:#f0e7d7;padding:44px 6%}
+#ending a{margin-top:14px;display:flex;gap:20px;align-items:center;justify-content:center;font:clamp(30px,4vw,64px) Georgia}
+#ending svg{width:40px;height:32px}
+#source{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+#source button{padding:11px 17px;border:1px solid #cdbca4;font-size:13px;border-radius:40px}
+#source [aria-pressed=true]{background:#55202b;color:white;border-color:#55202b}
+.origin{display:block;color:#76283a;font:10px/1.35 Arial;letter-spacing:1.3px;text-transform:uppercase;margin-top:17px}
+.kind1{color:#526046}
+.product h3{margin-top:6px}
+dialog .origin{margin:7px 0}
+#body .entry .origin{font-size:9px;letter-spacing:.9px}
+#body .originExplain{font-size:14px;margin-bottom:8px}
+#story p{font:20px/1.6 Georgia;max-width:640px}
+#story small{display:block;color:#e4c794;margin-top:24px}
+@media(max-width:700px){
+ #journal{grid-template-columns:1fr;padding:45px 7%;gap:32px}
+ #journal figure{padding:18px 8%;transform:rotate(1deg)}
+ #journal figure svg{height:178px;margin:12px auto}
+ #approach{grid-template-columns:1fr}
+ #approach a{padding:29px 6%}
+ #approach a+a{border-left:0;border-top:1px solid #d9ccba}
+ #approach p{font-size:14px;margin-bottom:12px}
+ #approach h2{margin:10px 0}
+ #source{gap:6px}
+ #source button{font-size:12px;padding:10px 11px}
+ .origin{font-size:9px;letter-spacing:.8px}
+}
 </style></head>
 <body id="top"><svg style="display:none"><symbol id="lotus" viewBox="132 9 76 57"><path d="M170 12 Q147 37 170 63 Q193 37 170 12Z M170 63 Q132 61 135 30 Q164 34 170 63 M170 63 Q208 61 205 30 Q176 34 170 63"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></symbol><symbol id="arrow" viewBox="0 0 30 20"><path d="M1 10H29M21 3l8 7-8 7"/></symbol></svg>
 <div id="veil" aria-hidden="true"><svg class="lotus"><use href="#lotus"/></svg></div><header><button class="mobile" onclick="menu()" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 7h22M1 16h22"/></svg></button><nav><button onclick="shop(-1)">Shop all</button><a href="#collections">Collections</a><a href="#occasions">Occasions</a><a href="#calendar">Seasons</a></nav>
 <a href="#top" class="brand" aria-label="House of Viara"><svg class="lotus"><use href="#lotus"/></svg><small>House of</small><svg aria-hidden="true" class="nameplate" viewBox="0 0 300 60"><text x="6" y="56" textLength="300" lengthAdjust="spacingAndGlyphs">VIARA</text></svg></a>
 <div class="row tools"><button id="search" aria-label="Search" onclick="searchShop()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button><button aria-label="Wishlist" onclick="wishlist()"><svg><use href="#heart"/></svg></button><button onclick="bag()" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM8 9V6a4 4 0 0 1 8 0v3"/></svg><span id="count">0</span></button></div></header>
 <main><section id="edition" hidden></section><div class="hero"><div id="art" aria-hidden="true"><div id="spin"></div></div><div id="copy" aria-live="off"></div><div class="controls"><div class="counter"><span id="num">01</span><div class="track"></div>03<button id="pause" aria-label="Pause slides" onclick="pauseSlides()"><svg viewBox="0 0 24 24"><path d="M8 4V20M16 4V20"/></svg></button></div><div class="row arrows"><button aria-label="Previous slide" onclick="slide(-1)"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button aria-label="Next slide" onclick="slide(1)"><svg><use href="#arrow"/></svg></button></div></div></div>
+<section id="approach" aria-label="Our two lines"><a href="#originals"><small>01 &nbsp; / &nbsp; Design</small><h2>Viara Originals</h2><p>Pieces that begin in our founder’s sketchbook, from the first pencil line to the final silhouette.</p><span class="small line">Explore originals</span></a><a href="#curated"><small>02 &nbsp; / &nbsp; Selection</small><h2>Curated by Viara</h2><p>Clothing and jewelry from other makers, handpicked by our founder to complete each story.</p><span class="small line">Explore the selection</span></a></section>
 <section id="collections"><div class="row between"><h2>Shop by Collection</h2><button class="small line" onclick="shop(-1)">View all</button></div><div id="tiles" class="grid"></div></section>
 <section id="occasions"><h2>Shop by Occasion</h2><div id="events"></div></section>
 <section id="calendar"><div class="row between"><h2>Seasonal Collections</h2><a href="#archive" class="small line">Collection archive</a></div><p>Explore the planned 2027 calendar. Release dates are still to come.</p><a class="cta" href="#collection/aarambh">Aarambh · Debut preview <svg><use href="#arrow"/></svg></a><div id="seasonList"></div></section>
-<section id="pair" hidden><div><small>Aarambh / Lookbook</small><h2>One pair, <i style="color:#7e3439">two looks.</i></h2><p>Wear the Tara jhumkas with the Aara kurta for lunch. For an evening celebration, keep the earrings and switch to the Noor lehenga.</p><button class="line small" onclick="detail(3)">View Tara Jhumkas</button></div><div class="row" id="looks"></div></section>
-<section id="shop"><h2>The Debut Edit</h2><p class="note">Collection preview · Sample pieces and prices in USD. Orders are closed.</p><div id="filters"></div><div id="products" class="grid"></div></section><div id="return" hidden><a href="#collections" class="line small">Collections</a><a class="line small" href="#occasions">Occasions</a><a class="line small" href="#calendar">Seasonal edits</a></div></main>
-<footer id="story"><svg class="lotus"><use href="#lotus"/></svg><h2>Our Story</h2><p>Viara borrows its first two letters from our founder’s name. At House of Viara, we love a kurta with lived-in jeans and the surprise of wearing your wedding jhumkas to Sunday brunch.</p><a class="small line" href="#top">Back to top ↑</a></footer>
+<section id="journal" hidden></section><section id="pair" hidden><div><small>Aarambh / Lookbook</small><h2>One pair, <i style="color:#7e3439">two looks.</i></h2><p>Wear the Tara jhumkas with the Aara kurta for lunch. For an evening celebration, keep the earrings and switch to the Noor lehenga.</p><button class="line small" onclick="detail(3)">View Tara Jhumkas</button></div><div class="row" id="looks"></div></section>
+<section id="shop"><h2>The Debut Edit</h2><p class="note">Preview only. Products, design credits and USD prices are examples. Orders are closed.</p><div id="source" role="group" aria-label="Product line"></div><div id="filters"></div><div id="products" class="grid"></div></section><div id="ending" hidden></div><div id="return" hidden><a href="#collections" class="line small">Collections</a><a class="line small" href="#occasions">Occasions</a><a class="line small" href="#calendar">Seasonal edits</a></div></main>
+<footer id="story"><svg class="lotus"><use href="#lotus"/></svg><h2>From the Founder</h2><small>Sample founder’s note</small><p>“Sometimes I start with a sketch. Other times I find a pair of earrings and start imagining the dress I’d wear with them. I want each collection to tell you how those pieces found their way together.”</p><p>House of Viara</p><a class="small line" href="#top">Back to top ↑</a></footer>
 <dialog aria-labelledby="title"><div class="row between"><h2 id="title"></h2><button class="close" aria-label="Close" onclick="panel.close()">×</button></div><div id="body"></div></dialog>
 <script>
 const $=s=>document.querySelector(s),panel=$('dialog'),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -321,7 +366,7 @@ document.addEventListener('click',e=>{
  if(a&&!e.ctrlKey&&!e.metaKey){
   e.preventDefault()
   if(a.hash==='#top'&&$('#edition').hidden){history.replaceState(null,'','#top');window.scrollTo({top:0,behavior:motion?'smooth':'instant'})}
-  else if((a.hash==='#shop'||a.hash==='#pair')&&!$('#edition').hidden)travel(a.hash)
+  else if((a.hash==='#shop'||a.hash==='#pair'||a.hash==='#journal')&&!$('#edition').hidden)travel(a.hash)
   else route(a.hash)
  }
 })
@@ -389,6 +434,49 @@ $('#tiles').innerHTML=cats.map((name,i)=>{
 const slugify=s=>s.toLowerCase().replace(/[^a-z]+/g,'-')
 $('#events').innerHTML=events.map(([name])=>'<a href="#occasion/'+slugify(name)+'">'+name+'</a>').join('')
 $('#seasonList').innerHTML=editions.slice(1).map(([slug,name,month,label,color])=>'<a href="#collection/'+slug+'" style="--swatch:'+color+'"><b></b><span><strong>'+name+'</strong>'+label+'</span><small>'+month+'</small></a>').join('')
+// Example assignments only. Confirm every product's origin before enabling sales.
+const origins=['Viara Originals','Curated by Viara']
+const sampleOrigin=[0,0,1,1,1,1,0,1]
+let originFilter=-1
+function originMark(j){
+ return '<span class="origin kind'+sampleOrigin[j]+'">'+origins[sampleOrigin[j]]+'</span>'
+}
+const chapters=[
+ ['Aarambh','A pair of earrings on the dresser','The first sketch is a kurta with an open neckline. Beside it sits a pair of jhumkas. The curve of the earrings suggests a change to the collar. A few pencil strokes later, the two pieces belong together.','Burgundy|Antique gold|Ivory','#601b30|#bd9653|#f7ecd4',0,'Leave the neckline simple. Let the earrings catch the light.'],
+ ['Gulbahar','A garden at the table','Imagine a long table under a flowering tree. Every gust drops a few more petals onto the cloth. The prints in this spring story follow the same uneven rhythm, sparse at the shoulder and scattered near the hem.','Rose|Sage|Petal','#95516a|#939f7e|#f3d8cf',2,'Start with a single flower, then give it room to wander.'],
+ ['Noor','The cool side of the courtyard','At noon, a square of sky turns the courtyard floor blue. This chapter follows the light as it slips behind a screen and falls in narrow bands across a sleeve.','Lagoon|Sky|Sand','#435d61|#a7c7d0|#e6cfa2',0,'Try a fine stripe of gold along the cuff.'],
+ ['Mehfil','The song everyone knows','A wedding evening often begins with a room full of separate conversations. The first familiar song pulls everyone onto the floor. A skirt that opens wide on a turn is the starting point for this chapter.','Mulberry|Berry|Brass','#532238|#a34b68|#c8a467',1,'Draw the skirt in motion first.'],
+ ['Rang','Nine nights in a circle','Seen from above, a circle of dancers looks like a flower opening and closing. Rang takes its colors from the flashes of a contrasting border as each skirt turns.','Paprika|Peacock|Turmeric','#984227|#256765|#dfac34',1,'Let the brightest color appear only on the turn.'],
+ ['Roshan','The last lamp on the step','At dusk, a row of lamps draws a line along the doorstep. Roshan repeats that line in the small glints of a pair of earrings and the edge of a drape.','Amber|Marigold|Clay','#744620|#dc952e|#ae5746',3,'Repeat the shape of a flame in the smallest details.'],
+ ['Midnight by Viara','After the last toast','A silver earring catches a sliver of light as a coat comes off the hook. That quiet moment at the end of a long evening gives this winter story its palette.','Ink|Pewter|Moon','#252841|#9097ab|#e9e5dc',2,'Keep the silhouette clean and the silver close to the face.']
+]
+const permanent=[
+ ['Denim and a long hem','The idea starts with a favorite pair of jeans. A long tunic changes the line of the outfit, and a small earring brings it back to the everyday.','Olive|Denim|Cream','#536451|#425975|#e9dec9',0,'Follow the straight seam of the jeans with a long side slit.'],
+ ['A turn on the dance floor','The hem of a lehenga has a life of its own. We imagine a border that looks quiet while seated and opens into a ribbon of color with the first step.','Garnet|Gold|Blush','#842e3e|#c59951|#edcac1',1,'Save the boldest detail for the hem.'],
+ ['An unhurried morning','A walk to the market becomes lunch with a friend. The starting point here is a dress that feels as easy at the table as it does on the way there.','Cinnamon|Oat|Sky','#926041|#dfd1b4|#a6bfcc',2,'A soft waist and a generous skirt.'],
+ ['The last detail','Two earrings can change the mood of a whole outfit. The shapes in this edit echo small details in the clothes, from a rounded neckline to the curve of a sleeve.','Slate|Champagne|Pearl','#414758|#c7a569|#eee8d8',3,'Look for the curve that connects the pieces.'],
+ ['A fold over the shoulder','One sweep of fabric can frame a face. This concept studies how to keep the falling line of a saree in a silhouette that is easy to put on.','Plum|Mauve|Shell','#5c4359|#bf9bb1|#efdfcb',4,'Let the pleats guide the eye up to the shoulder.'],
+ ['The first pencil mark','A small lotus drawn in the margin becomes the starting point for this future edit. Its outline could become a neckline, a clasp or a single motif on a cuff.','Bronze|Umber|Linen','#805235|#422b21|#eadcc3',5,'Try a single outline before adding ornament.']
+]
+function renderStory(si,ci){
+ const journal=$('#journal'),ending=$('#ending')
+ journal.hidden=ending.hidden=si<0&&ci<0
+ if(journal.hidden)return
+ const [title,text,colors,hex,sketch,note]=si>=0?chapters[si].slice(1):permanent[ci]
+ const next=si>=0?(si+1)%editions.length:(ci+1)%cats.length
+ const [slug,name]=si>=0?editions[next]:[slugs[next],cats[next]]
+ const swatches=colors.split('|').map((c,i)=>'<span><b style="background:'+hex.split('|')[i]+'"></b>'+c+'</span>').join('')
+ const chapter=si>=0?'Chapter 0'+(si+1):'Collection 0'+(ci+1)
+ journal.style.setProperty('--accent',hex.split('|')[0])
+ journal.innerHTML='<article class="reveal"><small>'+chapter+' &nbsp; / &nbsp; Story preview</small><h2>'+title+'</h2><p>'+text+'</p><div class="swatches">'+swatches+'</div></article>'+
+ '<figure><small>Sketchbook &nbsp; / &nbsp; Concept</small><svg viewBox="0 0 110 136" aria-hidden="true"><path pathLength="1" d="'+(drawings[sketch]||extraArt[sketch-4])+'"/></svg><figcaption>'+note+'</figcaption></figure>'
+ ending.innerHTML='<small>Continue exploring</small><a href="#collection/'+slug+'">'+name+'<svg><use href="#arrow"/></svg></a>'
+ sketchObserver.disconnect();sketchObserver.observe(journal.querySelector('figure'))
+}
+const sketchObserver=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){e.target.classList.add('inked');sketchObserver.unobserve(e.target)}
+}))
+
 let scope=null,heading='',queued=null
 const pageTitle=document.title
 function renderRoute(hash){
@@ -396,10 +484,12 @@ function renderRoute(hash){
  const ci=type==='collection'?slugs.indexOf(key):-1
  const si=type==='collection'?editions.findIndex(x=>x[0]===key):-1
  const oi=type==='occasion'?events.findIndex(x=>slugify(x[0])===key):-1
+ originFilter=hash==='#originals'?0:hash==='#curated'?1:-1
+ renderStory(si,ci)
  const archive=hash==='#archive'
  const deep=ci>=0||si>=0||oi>=0||archive
  scope=null;heading=''
- for(const id of ['.hero','#collections','#occasions','#calendar'])$(id).hidden=deep
+ for(const id of ['.hero','#approach','#collections','#occasions','#calendar'])$(id).hidden=deep
  $('#edition').hidden=$('#return').hidden=!deep
  $('#pair').hidden=si!==0
  $('#shop').hidden=archive||si>0||ci>=4
@@ -408,7 +498,7 @@ function renderRoute(hash){
   let name,label,color,story,back='#collections'
   if(si>=0){
    const entry=editions[si]
-   name=entry[1];label=(si?'Planned':'Debut preview')+' · '+entry[2]+' 2027';color=entry[4];story=entry[5]
+   name=entry[1];label='Chapter 0'+(si+1)+' · '+(si?'Planned':'Debut preview')+' · '+entry[2]+' 2027';color=entry[4];story=entry[5]
    back='#calendar';heading='The Aarambh Edit'
   }else if(oi>=0){
    name=events[oi][0];scope=events[oi][1];label='Shop by occasion';color=tones[oi%6];story='A selection of '+scope.length+' pieces from the debut preview.';back='#occasions';heading='The occasion edit'
@@ -422,10 +512,11 @@ function renderRoute(hash){
   book.style.setProperty('--shade',color)
   const link=si===0?'#pair':$('#shop').hidden?'#collection/aarambh':'#shop'
   const action=si===0?'View lookbook':$('#shop').hidden?'Discover Aarambh':'View pieces'
-  book.innerHTML='<img src="'+artLayers[(Math.max(ci,si,oi,0))%3].src+'" alt=""><div class="reveal"><a class="line small" href="'+back+'">Back to '+(back==='#calendar'?'seasons':back.slice(1))+'</a><div class="small eyebrow">'+label+'</div><h1>'+name+'</h1><p>'+story+'</p><div class="actions"><a class="cta" href="'+link+'">'+action+'<svg><use href="#arrow"/></svg></a>'+(si===0?'<a class="line small" href="#shop">All eight pieces</a>':'')+'</div></div>'
+  book.innerHTML='<img src="'+artLayers[(Math.max(ci,si,oi,0))%3].src+'" alt=""><div class="reveal"><a class="line small" href="'+back+'">Back to '+(back==='#calendar'?'seasons':back.slice(1))+'</a><div class="small eyebrow">'+label+'</div><h1>'+name+'</h1><p>'+story+'</p><div class="actions"><a class="cta" href="'+link+'">'+action+'<svg><use href="#arrow"/></svg></a>'+(si===0?'<a class="line small" href="#shop">All eight pieces</a>':'')+((si>=0||ci>=0)?'<a class="line small" href="#journal">Read the story</a>':'')+'</div></div>'
  }
  draw(ci>=0&&ci<4?ci:-1)
  schedule()
+ if(originFilter>=0)return '#shop'
  return deep?'#top':['#shop','#collections','#occasions','#calendar','#story'].includes(hash)?hash:'#top'
 }
 function route(hash,push=true){
@@ -439,7 +530,7 @@ function route(hash,push=true){
 history.scrollRestoration='manual'
 addEventListener('popstate',()=>route(location.hash,false))
 
-$('#looks').innerHTML=[0,1].map(j=>'<button onclick="detail('+j+')">'+pic(j)+items[j][0]+'</button>').join('')
+$('#looks').innerHTML=[0,1].map(j=>'<button onclick="detail('+j+')">'+pic(j)+originMark(j)+items[j][0]+'</button>').join('')
 
 // Keep the original storage key to preserve returning visitors’ saved items.
 let fav=[],cart=[],category=-1
@@ -452,11 +543,18 @@ try{
 }catch{}
 function save(){try{localStorage.vibha=JSON.stringify([fav,cart])}catch{}$('#count').textContent=cart.reduce((a,b)=>a+b.q,0)}
 let order='featured'
+function chooseLine(n){
+ originFilter=n
+ if($('#edition').hidden)history.replaceState(null,'',n<0?'#shop':n===0?'#originals':'#curated')
+ draw(category)
+ $('#source [aria-pressed=true]').focus({preventScroll:true})
+}
 function draw(c){
  const focus=document.activeElement
  const filtering=$('#filters').contains(focus)
  const sorting=focus.id==='sort'
- $('#shop h2').textContent=c<0?heading||'The Debut Edit':cats[c]
+ $('#shop h2').textContent=c<0?heading||(originFilter<0?'The Debut Edit':origins[originFilter]):cats[c]
+ $('#source').innerHTML=['Both lines',...origins].map((line,i)=>'<button aria-pressed="'+(originFilter===i-1)+'" onclick="chooseLine('+(i-1)+')">'+line+'</button>').join('')
  category=c
  $('#filters').innerHTML=['All',...cats.slice(0,4)].map((s,j)=>'<button '+(scope&&j&&!scope.some(id=>items[id][2]===j-1)?'disabled ':'')+'aria-pressed="'+(c===j-1)+'" onclick="draw('+(j-1)+')">'+s+'</button>').join('')
  $('#filters').insertAdjacentHTML('beforeend','<select id="sort" aria-label="Sort pieces" onchange="order=this.value;draw(category)"><option value="featured">Featured</option><option value="low">Price low to high</option><option value="high">Price high to low</option></select>')
@@ -466,9 +564,13 @@ function draw(c){
  }
  $('#sort').value=order
  if(filtering)$(sorting?'#sort':'#filters [aria-pressed=true]').focus({preventScroll:true})
- const ids=(scope||items.map((_,j)=>j)).filter(j=>c<0||items[j][2]===c)
+ const ids=(scope||items.map((_,j)=>j)).filter(j=>(c<0||items[j][2]===c)&&(originFilter<0||sampleOrigin[j]===originFilter))
+ if(!ids.length){
+  $('#products').innerHTML='<div style="grid-column:1/-1"><p>No '+origins[originFilter]+' pieces in this selection yet.</p><button class="line" onclick="chooseLine(-1)">See both lines</button></div>'
+  return
+ }
  if(order!=='featured')ids.sort((a,b)=>(items[a][1]-items[b][1])*(order==='low'?1:-1))
- $('#products').innerHTML=ids.map((j,pos)=>{const [name,p,k]=items[j];return '<div class="product reveal" style="animation-delay:'+pos*32+'ms"><button onclick="detail('+j+')">'+pic(j)+'<h3>'+name+'</h3><span class="price">'+money(p)+'</span></button><button aria-label="Save '+name+'" aria-pressed="'+fav.includes(j)+'" class="heart '+(fav.includes(j)?'saved':'')+'" onclick="toggle('+j+',this)"><svg><use href="#heart"/></svg></button></div>'}).join('')
+ $('#products').innerHTML=ids.map((j,pos)=>{const [name,p,k]=items[j];return '<div class="product reveal" style="animation-delay:'+pos*32+'ms"><button onclick="detail('+j+')">'+pic(j)+originMark(j)+'<h3>'+name+'</h3><span class="price">'+money(p)+'</span></button><button aria-label="Save '+name+'" aria-pressed="'+fav.includes(j)+'" class="heart '+(fav.includes(j)?'saved':'')+'" onclick="toggle('+j+',this)"><svg><use href="#heart"/></svg></button></div>'}).join('')
 }
 function shop(c){route(c===-2?'#collection/aarambh':c<0?'#shop':'#collection/'+slugs[c])}
 function show(title,html){
@@ -476,17 +578,17 @@ const swap=panel.open&&$('#title').textContent!==title
 if(swap&&motion)$('#body').animate([{opacity:0,transform:'translateX(32px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})
 $('#title').textContent=title;$('#body').innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0;$('.close').focus()}
 panel.onclick=e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()}
-function menu(){show('Explore','<button class="entry" onclick="shop(-1)">Shop all</button><a class="entry" href="#collection/aarambh">Aarambh · Debut lookbook</a><a class="entry" href="#collections">Collections</a><a class="entry" href="#occasions">Shop by occasion</a><a class="entry" href="#calendar">Seasonal collections</a><a class="entry" href="#archive">Archive</a><a class="entry" href="#story">Our story</a>')}
+function menu(){show('Explore','<button class="entry" onclick="shop(-1)">Shop all</button><a class="entry" href="#originals">Viara Originals</a><a class="entry" href="#curated">Curated by Viara</a><a class="entry" href="#collection/aarambh">Aarambh · Debut lookbook</a><a class="entry" href="#collections">Collections</a><a class="entry" href="#occasions">Shop by occasion</a><a class="entry" href="#calendar">Seasonal collections</a><a class="entry" href="#archive">Archive</a><a class="entry" href="#story">From the Founder</a>')}
 function toggle(j,el){fav=fav.includes(j)?fav.filter(x=>x!==j):[...fav,j];save();el.classList.toggle('saved',fav.includes(j));el.setAttribute('aria-pressed',fav.includes(j))
 if(panel.open)document.querySelectorAll('.heart').forEach(b=>{const on=fav.some(id=>'Save '+items[id][0]===b.getAttribute('aria-label'));b.classList.toggle('saved',on);b.setAttribute('aria-pressed',on)})
 $('.tools button[aria-label="Wishlist"]').classList.toggle('saved',fav.length>0)}
-function list(ids){return ids.map(j=>'<button class="entry row" onclick="detail('+j+')"><div class="thumb">'+pic(j)+'</div>'+items[j][0]+'<span>'+money(items[j][1])+'</span></button>').join('')}
+function list(ids){return ids.map(j=>'<button class="entry row" onclick="detail('+j+')"><div class="thumb">'+pic(j)+'</div><div>'+items[j][0]+originMark(j)+'</div><span>'+money(items[j][1])+'</span></button>').join('')}
 function wishlist(){show('Wishlist',list(fav)||'<p>Tap a heart to save a piece here.</p>')}
-function searchShop(){show('Search','<input type="search" placeholder="Search pieces or collections" aria-label="Search pieces"><div id="results"></div>');const input=$('input');input.oninput=()=>$('#results').innerHTML=list(items.map((_,j)=>j).filter(j=>(items[j][0]+cats[items[j][2]]).toLowerCase().includes(input.value.toLowerCase().trim())))||'<p>No matching pieces.</p>';input.oninput();input.focus()}
+function searchShop(){show('Search','<input type="search" placeholder="Search pieces or collections" aria-label="Search pieces"><div id="results"></div>');const input=$('input');input.oninput=()=>$('#results').innerHTML=list(items.map((_,j)=>j).filter(j=>([items[j][0],cats[items[j][2]],origins[sampleOrigin[j]],'Aarambh'].join(' ')).toLowerCase().includes(input.value.toLowerCase().trim())))||'<p>No matching pieces.</p>';input.oninput();input.focus()}
 let size
 function detail(j){
  const [name,p,c]=items[j];size=c===3?'One size':''
- show(name,pic(j)+'<p>'+cats[c]+' · '+money(p)+'</p>'+(size||'<p>Choose a size</p><div class="sizes row">'+['XS','S','M','L','XL'].map(s=>'<button onclick="choose(this)">'+s+'</button>').join('')+'</div>')+'<button class="cta" id="add" '+(size?'':'disabled')+' onclick="addItem('+j+')">Add to bag</button><button class="line" onclick="toggle('+j+',this);this.textContent=fav.includes('+j+')?\'Remove from wishlist\':\'Save to wishlist\'">'+(fav.includes(j)?'Remove from wishlist':'Save to wishlist')+'</button><p class="note">Preview only. This sample is unavailable for purchase.</p>')
+ show(name,pic(j)+originMark(j)+'<p class="originExplain">'+(sampleOrigin[j]?'A selection from another maker, chosen by Viara.':'An original design by the founder of House of Viara.')+' <em>Sample attribution.</em></p><p>'+cats[c]+' · '+money(p)+'</p>'+(size||'<p>Choose a size</p><div class="sizes row">'+['XS','S','M','L','XL'].map(s=>'<button onclick="choose(this)">'+s+'</button>').join('')+'</div>')+'<button class="cta" id="add" '+(size?'':'disabled')+' onclick="addItem('+j+')">Add to bag</button><button class="line" onclick="toggle('+j+',this);this.textContent=fav.includes('+j+')?\'Remove from wishlist\':\'Save to wishlist\'">'+(fav.includes(j)?'Remove from wishlist':'Save to wishlist')+'</button><p class="note">Preview only. This sample is unavailable for purchase.</p><h3>Complete the look</h3>'+list([[3],[7],[3],[0],[7],[3],[7],[6]][j]))
 }
 function choose(b){size=b.textContent;$('.selected')?.classList.remove('selected');b.classList.add('selected');$('#add').disabled=false}
 function addItem(j){let item=cart.find(x=>x.j===j&&x.size===size);if(item)item.q++;else cart.push({j,size,q:1});save();bag();if(motion)$('#body').querySelectorAll('.entry')[cart.findIndex(x=>x.j===j&&x.size===size)].animate([{background:'#e7d9be'},{background:'transparent'}],650)}
@@ -504,7 +606,7 @@ function change(i,d){
 function bag(review=false){
  if(!cart.length)return show('Shopping bag','<p>Your bag is empty.</p><button class="cta" onclick="shop(-1)">Explore collection</button>')
  let total=0
- let lines=cart.map(({j,size,q},i)=>{const [name,p]=items[j];total+=p*q;return '<div class="entry"><div class="row between"><div class="thumb">'+pic(j)+'</div><span>'+name+' · '+size+'&nbsp;×&nbsp;'+q+'</span><strong class="amount">'+money(p*q)+'</strong></div>'+(review?'':'<div class="qty row"><button aria-label="Decrease quantity" onclick="change('+i+',-1)">−</button><button aria-label="Increase quantity" onclick="change('+i+',1)">+</button><button onclick="change('+i+',-'+q+')">Remove</button></div>')+'</div>'}).join('')
+ let lines=cart.map(({j,size,q},i)=>{const [name,p]=items[j];total+=p*q;return '<div class="entry"><div class="row between"><div class="thumb">'+pic(j)+'</div><span>'+name+' · '+size+'&nbsp;×&nbsp;'+q+originMark(j)+'</span><strong class="amount">'+money(p*q)+'</strong></div>'+(review?'':'<div class="qty row"><button aria-label="Decrease quantity" onclick="change('+i+',-1)">−</button><button aria-label="Increase quantity" onclick="change('+i+',1)">+</button><button onclick="change('+i+',-'+q+')">Remove</button></div>')+'</div>'}).join('')
  show(review?'Demo checkout':'Shopping bag',lines+'<h3>Subtotal '+money(total)+'</h3><p>No payments or orders are accepted in this preview.</p>'+(review?'<button class="cta" onclick="bag()">Return to bag</button>':'<button class="cta" onclick="bag(true)">Preview checkout</button>'))
 }
 save()
