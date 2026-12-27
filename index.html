@@ -259,6 +259,18 @@ dialog .origin{margin:7px 0}
  #source button{font-size:12px;padding:10px 11px}
  .origin{font-size:9px;letter-spacing:.8px}
 }
+#tiles .jooti{grid-column:1/-1;display:grid;grid-template-columns:38% 1fr;background:#234b47;color:#fff7df;align-items:center}
+#tiles .jooti .picture{aspect-ratio:auto;height:100%;min-height:260px;background:#1e423f}
+#tiles .jooti .picture:after{display:none}
+#tiles .jooti svg{width:100%;height:190px}
+#tiles .jooti>div+div{padding:36px 9%}
+#tiles .jooti small{color:#efd093;line-height:1.5}
+#tiles .jooti h3{font-size:clamp(34px,4.4vw,74px);color:inherit}
+#tiles .jooti h3:after{display:none}
+#tiles .jooti p{margin:14px 0 22px}
+#body .sizes{flex-wrap:wrap}
+#body .sizes:has(button:nth-child(7)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#body .sizes button{padding:8px 2px;white-space:nowrap;min-height:40px}
+@media(max-width:600px){#tiles .jooti{grid-template-columns:35% 1fr}#tiles .jooti svg{width:86%}#tiles .jooti>div+div{padding:24px 8%}#tiles .jooti small{font-size:9px}#tiles .jooti h3{font-size:29px}#tiles .jooti p{font-size:13px}#tiles .jooti .picture small{font-size:7px;text-align:center}}
 </style></head>
 <body id="top"><svg style="display:none"><symbol id="lotus" viewBox="132 9 76 57"><path d="M170 12 Q147 37 170 63 Q193 37 170 12Z M170 63 Q132 61 135 30 Q164 34 170 63 M170 63 Q208 61 205 30 Q176 34 170 63"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></symbol><symbol id="arrow" viewBox="0 0 30 20"><path d="M1 10H29M21 3l8 7-8 7"/></symbol></svg>
 <div id="veil" aria-hidden="true"><svg class="lotus"><use href="#lotus"/></svg></div><header><button class="mobile" onclick="menu()" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 7h22M1 16h22"/></svg></button><nav><button onclick="shop(-1)">Shop all</button><a href="#collections">Collections</a><a href="#occasions">Occasions</a><a href="#calendar">Seasons</a></nav>
@@ -403,13 +415,13 @@ $('.hero').ontouchend=e=>{
  start=null
  if(Math.abs(x)>65&&Math.abs(x)>1.6*Math.abs(y))slide(Math.sign(x))
 }
-const cats=['The Fusion Edit','The Festive Edit','Everyday Elegance','The Finishing Touch','The Draped Edit','Viara Signature']
+const cats=['The Fusion Edit','The Festive Edit','Everyday Elegance','The Finishing Touch','The Draped Edit','Viara Signature','Punjabi Jooti']
 const drawings=['M40 19L25 25 9 66 20 70 35 39 27 102H83L75 39 90 70 101 66 85 25 70 19Q55 52 40 19ZM46 25L55 50 64 25M35 39L31 27M75 39L79 27M36 102V123H51L55 102 59 123H74V102M30 94H80','M42 16L26 21 16 39 26 45 34 32 32 52H78L76 32 84 45 94 39 84 21 68 16Q55 42 42 16ZM34 62H76Q86 97 104 116Q55 131 6 116Q24 97 34 62ZM32 68H78M12 108Q55 121 98 108M45 69L33 119M65 69L77 119','M43 15L26 23 16 47 29 52 36 38 39 57Q18 95 14 114Q55 130 96 114Q92 95 71 57L74 38 81 52 94 47 84 23 67 15Q55 38 43 15ZM39 57H71M18 105Q55 120 92 105M48 58L40 99M62 58L70 99','M30 39a8 8 0 1 1 .1 0V56M12 76Q30 36 48 76Z M14 71H46M15 76v9M22 76v12M30 76v16M38 76v12M45 76v9 M80 39a8 8 0 1 1 .1 0V56M62 76Q80 36 98 76Z M64 71H96M65 76v9M72 76v12M80 76v16M88 76v12M95 76v9']
 // Each sample row contains name, USD cents, category, color, optional image URL.
-const items=[['Aara Kurta Set',8160,0,'#d9dece',''],['Noor Lehenga',17400,1,'#ecd2c5',''],['Leela Midi Dress',6480,2,'#e5dcca',''],['Tara Jhumkas',3480,3,'#e6d3b5',''],['Mira Tunic Set',8880,0,'#d2dede',''],['Gul Lehenga',15840,1,'#e0c6cd',''],['Nila Day Dress',7080,2,'#d6dae4',''],['Sona Earrings',3840,3,'#e8d9c7','']]
+const items=[['Aara Kurta Set',8160,0,'#d9dece',''],['Noor Lehenga',17400,1,'#ecd2c5',''],['Leela Midi Dress',6480,2,'#e5dcca',''],['Tara Jhumkas',3480,3,'#e6d3b5',''],['Mira Tunic Set',8880,0,'#d2dede',''],['Gul Lehenga',15840,1,'#e0c6cd',''],['Nila Day Dress',7080,2,'#d6dae4',''],['Sona Earrings',3840,3,'#e8d9c7',''],['Gulab Jooti',5880,6,'#ecd0cd',''],['Zari Jooti',6840,6,'#e8d6ac',''],['Neel Jooti',6240,6,'#ccd5e0',''],['Moti Jooti',7200,6,'#f0e8db','']]
 const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
 const money=cents=>usd.format(cents/100)
-function pic(j){let [name,,c,color,url]=items[j];return '<div class="picture" style="--color:'+color+';--tone:'+["#536451","#842e3e","#926041","#414758"][c]+'">'+(url?'<img src="'+url+'" alt="'+name+'">':'<svg viewBox="0 0 110 136"><path d="'+drawings[c]+'"/></svg><small>Photo coming soon</small>')+'</div>'}
+function pic(j){let [name,,c,color,url]=items[j];return '<div class="picture" style="--color:'+color+';--tone:'+tones[c]+'">'+(url?'<img src="'+url+'" alt="'+name+'">':(c===6?shoeArt(j):'<svg viewBox="0 0 110 136"><path d="'+drawings[c]+'"/></svg>')+'<small>Photo coming soon</small>')+'</div>'}
 // Each edition has its own link. Unreleased collections contain editorial previews only.
 const editions=[
  ['aarambh','Aarambh','February','The debut collection','#591321','A kurta for Sunday lunch. Jhumkas for an evening celebration. Aarambh brings eight pieces together to wear across both occasions.'],
@@ -421,13 +433,22 @@ const editions=[
  ['midnight','Midnight by Viara','December','Evening wear','#252841','An evening palette of ink and silver for winter dinners and midnight celebrations.']
 ]
 const events=[
- ['Wedding guest',[1,5,3,7]],['Haldi',[0,2,3]],['Mehendi',[4,0,7]],['Sangeet',[5,1,7]],['Reception',[1,3,7]],['Diwali',[0,5,3]],['Navratri',[1,5,7]],['Everyday',[0,2,4,6]],['Parties & dinners',[4,6,3,7]]
+ ['Wedding guest',[1,5,3,7,11]],['Haldi',[0,2,3,9]],['Mehendi',[4,0,7,8]],['Sangeet',[5,1,7,9]],['Reception',[1,3,7,11]],['Diwali',[0,5,3,9]],['Navratri',[1,5,7,8]],['Everyday',[0,2,4,6,10]],['Parties & dinners',[4,6,3,7,10]]
 ]
-const slugs=['fusion','festive','everyday','finishing-touch','draped','signature']
-const intros=['Tunics and kurta sets to pair with tailored trousers or your favorite denim.','Full skirts, rich tones and embroidered details for the dance floor.','Easy dresses for slow mornings, long lunches and the hours in between.','Jhumkas and earrings to carry one look from day to evening.','A future edit of contemporary sarees and pre-draped silhouettes.','An upcoming selection of special pieces in the Viara palette.']
-const tones=['#536451','#842e3e','#926041','#414758','#5c4359','#805235']
+const slugs=['fusion','festive','everyday','finishing-touch','draped','signature','punjabi-jooti']
+const intros=['Tunics and kurta sets to pair with tailored trousers or your favorite denim.','Full skirts, rich tones and embroidered details for the dance floor.','Easy dresses for slow mornings, long lunches and the hours in between.','Jhumkas and earrings to carry one look from day to evening.','A future edit of contemporary sarees and pre-draped silhouettes.','An upcoming selection of special pieces in the Viara palette.','A glimpse of embroidery beneath a long hem. Explore four pairs of Punjabi flats in rose, gold, indigo and ivory.']
+const tones=['#536451','#842e3e','#926041','#414758','#5c4359','#805235','#234b47']
+const shoeSizes=['US 5','US 6','US 7','US 8','US 9','US 10','US 11']
+function sizesFor(c){return c===6?shoeSizes:c===3?['One size']:['XS','S','M','L','XL']}
+const shoeOutline='M29 10C25 17 8 17 8 42C8 58 15 65 14 84L12 105C10 129 48 129 46 105L44 84C43 65 50 58 50 42C50 17 33 17 29 10Z M12 42Q18 48 29 45Q40 48 46 42C45 58 39 68 40 84L42 105C43 123 15 123 16 105L18 84C19 68 13 57 12 42Z M12 38Q29 45 46 38M12 38Q12 25 29 16Q46 25 46 38M22 104Q29 109 36 104'
+const stitch=['M29 39Q16 36 17 28Q24 29 29 39Q34 29 41 28Q42 36 29 39Q20 30 29 21Q38 30 29 39Z','M15 34L29 20L43 34 M17 38L29 26L41 38M23 38L29 32L35 38','M29 23L21 31L29 39L37 31Z M29 27L25 31L29 35L33 31Z M16 34L19 37L16 38Z M42 34L39 37L42 38Z','M29 27a4 4 0 1 0 .1 0 M20 30a2 2 0 1 0 .1 0 M38 30a2 2 0 1 0 .1 0M29 20a2 2 0 1 0 .1 0M23 35a2 2 0 1 0 .1 0M35 35a2 2 0 1 0 .1 0']
+function shoeArt(j){
+ const path=shoeOutline+stitch[j-8]
+ return '<svg viewBox="0 0 110 136" aria-hidden="true"><path d="'+path+'" transform="rotate(-5 29 65)"/><path d="'+path+'" transform="translate(110 0) scale(-1 1) rotate(-5 29 65)"/></svg>'
+}
 const extraArt=['M34 16L17 29L27 43L35 35L38 54L22 120Q55 132 88 120L72 53L75 35L84 43L94 29L72 16Q56 38 34 16ZM72 16Q62 44 37 56L36 70Q67 54 80 21M72 51L98 103L86 111M45 68L41 122M52 64L53 124M58 62L65 124','M55 12Q26 39 55 74Q84 39 55 12ZM55 74Q8 74 12 34Q49 39 55 74Q60 39 98 34Q102 74 55 74ZM33 88L55 123L77 88M26 88H42M68 88H85']
 $('#tiles').innerHTML=cats.map((name,i)=>{
+ if(i===6)return '<a class="tile jooti" href="#collection/punjabi-jooti">'+pic(8)+'<div><small>Footwear &nbsp; / &nbsp; Curated by Viara</small><h3>Punjabi Jooti</h3><p>Four pairs for everyday outfits and festive evenings.</p><span class="line small">Explore the edit</span></div></a>'
  const photo=i<4?pic(i):'<div class="picture" style="--tone:'+tones[i]+'"><svg viewBox="0 0 110 136"><path d="'+extraArt[i-4]+'"/></svg><small>Coming soon</small></div>'
  return '<a class="tile" href="#collection/'+slugs[i]+'">'+photo+'<h3>'+name+'</h3><span class="note">'+['Kurta sets & tunics','Lehengas','Day dresses','Earrings & jhumkas','Pre-draped sarees','Exclusive pieces'][i]+'</span></a>'
 }).join('')
@@ -436,7 +457,7 @@ $('#events').innerHTML=events.map(([name])=>'<a href="#occasion/'+slugify(name)+
 $('#seasonList').innerHTML=editions.slice(1).map(([slug,name,month,label,color])=>'<a href="#collection/'+slug+'" style="--swatch:'+color+'"><b></b><span><strong>'+name+'</strong>'+label+'</span><small>'+month+'</small></a>').join('')
 // Example assignments only. Confirm every product's origin before enabling sales.
 const origins=['Viara Originals','Curated by Viara']
-const sampleOrigin=[0,0,1,1,1,1,0,1]
+const sampleOrigin=[0,0,1,1,1,1,0,1,1,1,1,1]
 let originFilter=-1
 function originMark(j){
  return '<span class="origin kind'+sampleOrigin[j]+'">'+origins[sampleOrigin[j]]+'</span>'
@@ -456,7 +477,8 @@ const permanent=[
  ['An unhurried morning','A walk to the market becomes lunch with a friend. The starting point here is a dress that feels as easy at the table as it does on the way there.','Cinnamon|Oat|Sky','#926041|#dfd1b4|#a6bfcc',2,'A soft waist and a generous skirt.'],
  ['The last detail','Two earrings can change the mood of a whole outfit. The shapes in this edit echo small details in the clothes, from a rounded neckline to the curve of a sleeve.','Slate|Champagne|Pearl','#414758|#c7a569|#eee8d8',3,'Look for the curve that connects the pieces.'],
  ['A fold over the shoulder','One sweep of fabric can frame a face. This concept studies how to keep the falling line of a saree in a silhouette that is easy to put on.','Plum|Mauve|Shell','#5c4359|#bf9bb1|#efdfcb',4,'Let the pleats guide the eye up to the shoulder.'],
- ['The first pencil mark','A small lotus drawn in the margin becomes the starting point for this future edit. Its outline could become a neckline, a clasp or a single motif on a cuff.','Bronze|Umber|Linen','#805235|#422b21|#eadcc3',5,'Try a single outline before adding ornament.']
+ ['The first pencil mark','A small lotus drawn in the margin becomes the starting point for this future edit. Its outline could become a neckline, a clasp or a single motif on a cuff.','Bronze|Umber|Linen','#805235|#422b21|#eadcc3',5,'Try a single outline before adding ornament.'],
+ ['A glimpse beneath the hem','A long skirt hides a pair of jootis until the first step. This edit borrows the rose of a dupatta, the indigo of a kurta and the gold of an earring, then brings those colors down to the toes.','Peacock|Rose|Gold','#234b47|#bc7477|#c49c53',6,'Trace the curve of the toe with a border of petals.']
 ]
 function renderStory(si,ci){
  const journal=$('#journal'),ending=$('#ending')
@@ -469,7 +491,7 @@ function renderStory(si,ci){
  const chapter=si>=0?'Chapter 0'+(si+1):'Collection 0'+(ci+1)
  journal.style.setProperty('--accent',hex.split('|')[0])
  journal.innerHTML='<article class="reveal"><small>'+chapter+' &nbsp; / &nbsp; Story preview</small><h2>'+title+'</h2><p>'+text+'</p><div class="swatches">'+swatches+'</div></article>'+
- '<figure><small>Sketchbook &nbsp; / &nbsp; Concept</small><svg viewBox="0 0 110 136" aria-hidden="true"><path pathLength="1" d="'+(drawings[sketch]||extraArt[sketch-4])+'"/></svg><figcaption>'+note+'</figcaption></figure>'
+ '<figure><small>Sketchbook &nbsp; / &nbsp; Concept</small>'+(sketch===6?shoeArt(8).replaceAll('<path ','<path pathLength="1" '):'<svg viewBox="0 0 110 136" aria-hidden="true"><path pathLength="1" d="'+(drawings[sketch]||extraArt[sketch-4])+'"/></svg>')+'<figcaption>'+note+'</figcaption></figure>'
  ending.innerHTML='<small>Continue exploring</small><a href="#collection/'+slug+'">'+name+'<svg><use href="#arrow"/></svg></a>'
  sketchObserver.disconnect();sketchObserver.observe(journal.querySelector('figure'))
 }
@@ -492,20 +514,20 @@ function renderRoute(hash){
  for(const id of ['.hero','#approach','#collections','#occasions','#calendar'])$(id).hidden=deep
  $('#edition').hidden=$('#return').hidden=!deep
  $('#pair').hidden=si!==0
- $('#shop').hidden=archive||si>0||ci>=4
+ $('#shop').hidden=archive||si>0||ci===4||ci===5
  document.title=pageTitle
  if(deep){
   let name,label,color,story,back='#collections'
   if(si>=0){
    const entry=editions[si]
    name=entry[1];label='Chapter 0'+(si+1)+' · '+(si?'Planned':'Debut preview')+' · '+entry[2]+' 2027';color=entry[4];story=entry[5]
-   back='#calendar';heading='The Aarambh Edit'
+   back='#calendar';heading='The Aarambh Edit';scope=[0,1,2,3,4,5,6,7]
   }else if(oi>=0){
-   name=events[oi][0];scope=events[oi][1];label='Shop by occasion';color=tones[oi%6];story='A selection of '+scope.length+' pieces from the debut preview.';back='#occasions';heading='The occasion edit'
+   name=events[oi][0];scope=events[oi][1];label='Shop by occasion';color=tones[oi%6];story='A selection of '+scope.length+' pieces from the catalog preview.';back='#occasions';heading='The occasion edit'
   }else if(archive){
    name='Collection Archive';label='Past seasons';color='#403430';story='Aarambh is our first collection. Past editions will live here once their season ends.';back='#calendar'
   }else{
-   name=cats[ci];color=tones[ci];label=ci<4?'Permanent collection':'Coming soon';story=intros[ci]
+   name=cats[ci];color=tones[ci];label=ci<4||ci===6?'Permanent collection':'Coming soon';story=intros[ci]
   }
   document.title=name+' · House of Viara'
   const book=$('#edition')
@@ -514,7 +536,7 @@ function renderRoute(hash){
   const action=si===0?'View lookbook':$('#shop').hidden?'Discover Aarambh':'View pieces'
   book.innerHTML='<img src="'+artLayers[(Math.max(ci,si,oi,0))%3].src+'" alt=""><div class="reveal"><a class="line small" href="'+back+'">Back to '+(back==='#calendar'?'seasons':back.slice(1))+'</a><div class="small eyebrow">'+label+'</div><h1>'+name+'</h1><p>'+story+'</p><div class="actions"><a class="cta" href="'+link+'">'+action+'<svg><use href="#arrow"/></svg></a>'+(si===0?'<a class="line small" href="#shop">All eight pieces</a>':'')+((si>=0||ci>=0)?'<a class="line small" href="#journal">Read the story</a>':'')+'</div></div>'
  }
- draw(ci>=0&&ci<4?ci:-1)
+ draw(ci>=0&&(ci<4||ci===6)?ci:-1)
  schedule()
  if(originFilter>=0)return '#shop'
  return deep?'#top':['#shop','#collections','#occasions','#calendar','#story'].includes(hash)?hash:'#top'
@@ -539,7 +561,7 @@ try{
  const valid=j=>Number.isInteger(j)&&j>=0&&j<items.length
  if(Array.isArray(saved))fav=[...new Set(saved.filter(valid))]
  if(Array.isArray(lines))cart=lines.filter(x=>x&&valid(x.j)&&Number.isSafeInteger(x.q)&&x.q>0&&
- (items[x.j][2]===3?x.size==='One size':['XS','S','M','L','XL'].includes(x.size)))
+ sizesFor(items[x.j][2]).includes(x.size))
 }catch{}
 function save(){try{localStorage.vibha=JSON.stringify([fav,cart])}catch{}$('#count').textContent=cart.reduce((a,b)=>a+b.q,0)}
 let order='featured'
@@ -556,7 +578,7 @@ function draw(c){
  $('#shop h2').textContent=c<0?heading||(originFilter<0?'The Debut Edit':origins[originFilter]):cats[c]
  $('#source').innerHTML=['Both lines',...origins].map((line,i)=>'<button aria-pressed="'+(originFilter===i-1)+'" onclick="chooseLine('+(i-1)+')">'+line+'</button>').join('')
  category=c
- $('#filters').innerHTML=['All',...cats.slice(0,4)].map((s,j)=>'<button '+(scope&&j&&!scope.some(id=>items[id][2]===j-1)?'disabled ':'')+'aria-pressed="'+(c===j-1)+'" onclick="draw('+(j-1)+')">'+s+'</button>').join('')
+ $('#filters').innerHTML=[-1,0,1,2,3,6].map(k=>{const j=k+1,s=k===-1?'All':cats[k];return '<button '+(scope&&j&&!scope.some(id=>items[id][2]===j-1)?'disabled ':'')+'aria-pressed="'+(c===j-1)+'" onclick="draw('+(j-1)+')">'+s+'</button>'}).join('')
  $('#filters').insertAdjacentHTML('beforeend','<select id="sort" aria-label="Sort pieces" onchange="order=this.value;draw(category)"><option value="featured">Featured</option><option value="low">Price low to high</option><option value="high">Price high to low</option></select>')
  if(location.hash.startsWith('#collection/')&&slugs.includes(location.hash.split('/')[1])){
   $('#filters').querySelectorAll('button').forEach(button=>button.remove())
@@ -578,17 +600,17 @@ const swap=panel.open&&$('#title').textContent!==title
 if(swap&&motion)$('#body').animate([{opacity:0,transform:'translateX(32px)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'})
 $('#title').textContent=title;$('#body').innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0;$('.close').focus()}
 panel.onclick=e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()}
-function menu(){show('Explore','<button class="entry" onclick="shop(-1)">Shop all</button><a class="entry" href="#originals">Viara Originals</a><a class="entry" href="#curated">Curated by Viara</a><a class="entry" href="#collection/aarambh">Aarambh · Debut lookbook</a><a class="entry" href="#collections">Collections</a><a class="entry" href="#occasions">Shop by occasion</a><a class="entry" href="#calendar">Seasonal collections</a><a class="entry" href="#archive">Archive</a><a class="entry" href="#story">From the Founder</a>')}
+function menu(){show('Explore','<button class="entry" onclick="shop(-1)">Shop all</button><a class="entry" href="#originals">Viara Originals</a><a class="entry" href="#curated">Curated by Viara</a><a class="entry" href="#collection/aarambh">Aarambh · Debut lookbook</a><a class="entry" href="#collections">Collections</a><a class="entry" href="#collection/punjabi-jooti">Punjabi Jooti</a><a class="entry" href="#occasions">Shop by occasion</a><a class="entry" href="#calendar">Seasonal collections</a><a class="entry" href="#archive">Archive</a><a class="entry" href="#story">From the Founder</a>')}
 function toggle(j,el){fav=fav.includes(j)?fav.filter(x=>x!==j):[...fav,j];save();el.classList.toggle('saved',fav.includes(j));el.setAttribute('aria-pressed',fav.includes(j))
 if(panel.open)document.querySelectorAll('.heart').forEach(b=>{const on=fav.some(id=>'Save '+items[id][0]===b.getAttribute('aria-label'));b.classList.toggle('saved',on);b.setAttribute('aria-pressed',on)})
 $('.tools button[aria-label="Wishlist"]').classList.toggle('saved',fav.length>0)}
 function list(ids){return ids.map(j=>'<button class="entry row" onclick="detail('+j+')"><div class="thumb">'+pic(j)+'</div><div>'+items[j][0]+originMark(j)+'</div><span>'+money(items[j][1])+'</span></button>').join('')}
 function wishlist(){show('Wishlist',list(fav)||'<p>Tap a heart to save a piece here.</p>')}
-function searchShop(){show('Search','<input type="search" placeholder="Search pieces or collections" aria-label="Search pieces"><div id="results"></div>');const input=$('input');input.oninput=()=>$('#results').innerHTML=list(items.map((_,j)=>j).filter(j=>([items[j][0],cats[items[j][2]],origins[sampleOrigin[j]],'Aarambh'].join(' ')).toLowerCase().includes(input.value.toLowerCase().trim())))||'<p>No matching pieces.</p>';input.oninput();input.focus()}
+function searchShop(){show('Search','<input type="search" placeholder="Search pieces or collections" aria-label="Search pieces"><div id="results"></div>');const input=$('input');input.oninput=()=>$('#results').innerHTML=list(items.map((_,j)=>j).filter(j=>([items[j][0],cats[items[j][2]],origins[sampleOrigin[j]],j<8?'Aarambh':'Punjabi Jutti juti jootis juttis shoes footwear flats'].join(' ')).toLowerCase().includes(input.value.toLowerCase().trim())))||'<p>No matching pieces.</p>';input.oninput();input.focus()}
 let size
 function detail(j){
  const [name,p,c]=items[j];size=c===3?'One size':''
- show(name,pic(j)+originMark(j)+'<p class="originExplain">'+(sampleOrigin[j]?'A selection from another maker, chosen by Viara.':'An original design by the founder of House of Viara.')+' <em>Sample attribution.</em></p><p>'+cats[c]+' · '+money(p)+'</p>'+(size||'<p>Choose a size</p><div class="sizes row">'+['XS','S','M','L','XL'].map(s=>'<button onclick="choose(this)">'+s+'</button>').join('')+'</div>')+'<button class="cta" id="add" '+(size?'':'disabled')+' onclick="addItem('+j+')">Add to bag</button><button class="line" onclick="toggle('+j+',this);this.textContent=fav.includes('+j+')?\'Remove from wishlist\':\'Save to wishlist\'">'+(fav.includes(j)?'Remove from wishlist':'Save to wishlist')+'</button><p class="note">Preview only. This sample is unavailable for purchase.</p><h3>Complete the look</h3>'+list([[3],[7],[3],[0],[7],[3],[7],[6]][j]))
+ show(name,pic(j)+originMark(j)+'<p class="originExplain">'+(sampleOrigin[j]?'A selection from another maker, chosen by Viara.':'An original design by the founder of House of Viara.')+' <em>Sample attribution.</em></p><p>'+cats[c]+' · '+money(p)+'</p>'+(size||'<p>'+(c===6?'Choose a women’s US shoe size':'Choose a size')+'</p><div class="sizes row">'+sizesFor(c).map(s=>'<button onclick="choose(this)">'+s+'</button>').join('')+'</div>')+'<button class="cta" id="add" '+(size?'':'disabled')+' onclick="addItem('+j+')">Add to bag</button><button class="line" onclick="toggle('+j+',this);this.textContent=fav.includes('+j+')?\'Remove from wishlist\':\'Save to wishlist\'">'+(fav.includes(j)?'Remove from wishlist':'Save to wishlist')+'</button><p class="note">Preview only. This sample is unavailable for purchase.</p><h3>Complete the look</h3>'+list([[3,8],[7,9],[3,11],[0,8],[7,10],[3,11],[7,10],[6,9],[0,3],[1,7],[4,6],[5,3]][j]))
 }
 function choose(b){size=b.textContent;$('.selected')?.classList.remove('selected');b.classList.add('selected');$('#add').disabled=false}
 function addItem(j){let item=cart.find(x=>x.j===j&&x.size===size);if(item)item.q++;else cart.push({j,size,q:1});save();bag();if(motion)$('#body').querySelectorAll('.entry')[cart.findIndex(x=>x.j===j&&x.size===size)].animate([{background:'#e7d9be'},{background:'transparent'}],650)}
